@@ -1,0 +1,48 @@
+{
+  "name": "memecoin-price",
+  "version": "1.0.0",
+  "description": "Live price of any Solana memecoin in USD and SOL with 24h change and liquidity, or up to 50 coins in one call. Simple CLI and Node library. Powered by memecoinapi.com.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "bin": {
+    "memecoin-price": "cli.js"
+  },
+  "files": [
+    "index.js",
+    "cli.js",
+    "lib"
+  ],
+  "scripts": {
+    "test": "node --test test/run.test.js"
+  },
+  "keywords": [
+    "memecoin",
+    "solana",
+    "pumpfun",
+    "pump-fun",
+    "crypto",
+    "memecoin-api",
+    "solana-api",
+    "nodejs",
+    "cli",
+    "web3",
+    "price",
+    "token-price",
+    "price-api",
+    "price-feed",
+    "market-data",
+    "trading-bot",
+    "pumpfun-api",
+    "solana-token"
+  ],
+  "homepage": "https://memecoinapi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blixtrade/memecoin-price.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

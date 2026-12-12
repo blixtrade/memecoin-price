@@ -1,0 +1,32 @@
+{
+  "price": {
+    "mint": "8o9YbJHdhhpJgyPoWDRZBqvJkKCiKZYuVkW6Qpccpump",
+    "price_usd": 0.00001844809995108836,
+    "price_sol": 2.6199105e-7,
+    "price_change_24h_pct": 504.84,
+    "liquidity_usd": 3550.82,
+    "launchpad": "pump.fun",
+    "sol_usd": 70.415,
+    "source": "Jupiter's public price API."
+  },
+  "prices": {
+    "prices": {
+      "8o9YbJHdhhpJgyPoWDRZBqvJkKCiKZYuVkW6Qpccpump": {
+        "price_usd": 0.000013863494094373232,
+        "price_sol": 1.9684075e-7,
+        "change_24h_pct": 354.53,
+        "liquidity_usd": 2946
+      },
+      "ABrJEpdra4jrzaVkY4BSHHkjuuoBCVDA2A5aT6fppump": {
+        "price_usd": 7.835859043442221e-8,
+        "price_sol": 1.1125741e-9,
+        "change_24h_pct": -96.54,
+        "liquidity_usd": 92
+      }
+    },
+    "count": 2,
+    "priced": 2,
+    "sol_usd": 70.43,
+    "source": "Jupiter's public price API, one read for the whole list. null = Jupiter has no price for that mint."
+  }
+}

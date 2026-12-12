@@ -1,0 +1,20 @@
+import { call, addr, API, KEY_URL, MemecoinApiError } from './lib/client.js';
+import { usd, pct, num, short, ago, yes, table } from './lib/format.js';
+export { API, KEY_URL, MemecoinApiError };
+export const USAGE = 'Usage: memecoin-price <mint> [more mints...] [--json]';
+
+/** One coin's price in USD and SOL. */
+export const price = (mint, o = {}) => call('/v1/memecoin/token/' + addr(mint, 'mint') + '/price', o);
+/** Up to 50 coins in one call. */
+export const prices = (mints, o = {}) => { mints.forEach((m) => addr(m, 'mint')); return call('/v1/memecoin/prices', { ...o, body: { mints } }); };
+
+export function view(d) {
+  if (d.prices) return table(Object.entries(d.prices).map(([mint, p]) => ({ mint, ...(p || {}) })), [['MINT', (r) => r.mint], ['USD', (r) => usd(r.price_usd)], ['SOL', (r) => r.price_sol == null ? '-' : Number(r.price_sol).toPrecision(4)], ['24H', (r) => pct(r.change_24h_pct)], ['LIQUIDITY', (r) => usd(r.liquidity_usd)]]);
+  return [d.mint, 'Price:     ' + usd(d.price_usd) + '  (' + Number(d.price_sol).toPrecision(4) + ' SOL)', '24h:       ' + pct(d.price_change_24h_pct), 'Liquidity: ' + usd(d.liquidity_usd)].join('\n');
+}
+
+export async function run(args) {
+  if (!args._.length) throw new Error(USAGE);
+  const data = args._.length === 1 ? await price(args._[0]) : await prices(args._);
+  return { data, text: view(data) };
+}
