@@ -7,7 +7,19 @@ Live price of any Solana memecoin in USD and SOL with 24h change and liquidity, 
   &nbsp;<a href="https://memecoinapi.com/keys"><b>Get an API key &rarr;</b></a>
 </p>
 
-![license](https://img.shields.io/badge/license-MIT-green) ![node](https://img.shields.io/badge/node-%3E%3D18-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
+[![CI](https://github.com/blixtrade/memecoin-price/actions/workflows/test.yml/badge.svg)](https://github.com/blixtrade/memecoin-price/actions/workflows/test.yml) [![GitHub stars](https://img.shields.io/github/stars/blixtrade/memecoin-price?style=flat&color=14f195)](https://github.com/blixtrade/memecoin-price/stargazers) [![Good first issues](https://img.shields.io/github/issues/blixtrade/memecoin-price/good%20first%20issue?label=good%20first%20issues&color=7c3aed)](https://github.com/blixtrade/memecoin-price/labels/good%20first%20issue) ![Node 18+](https://img.shields.io/badge/node-%E2%89%A518-5FA04E) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+<p align="center">
+  <img src="assets/demo.svg" alt="memecoin-price demo" width="820">
+</p>
+
+## Try it in 5 seconds (no API key)
+
+```bash
+npx github:blixtrade/memecoin-price --demo
+```
+
+Runs against bundled mainnet sample data with zero signup. Add `--json` for machine output or `--no-color` for plain text.
 
 ## Quick start
 

@@ -1,0 +1,43 @@
+{
+  "routes": {
+    "/v1/memecoin/token/8o9YbJHdhhpJgyPoWDRZBqvJkKCiKZYuVkW6Qpccpump/price": "price",
+    "/v1/memecoin/prices": "prices"
+  },
+  "args": {
+    "_": [
+      "8o9YbJHdhhpJgyPoWDRZBqvJkKCiKZYuVkW6Qpccpump"
+    ]
+  },
+  "fixtures": {
+    "price": {
+      "mint": "8o9YbJHdhhpJgyPoWDRZBqvJkKCiKZYuVkW6Qpccpump",
+      "price_usd": 1.844809995108836e-05,
+      "price_sol": 2.6199105e-07,
+      "price_change_24h_pct": 504.84,
+      "liquidity_usd": 3550.82,
+      "launchpad": "pump.fun",
+      "sol_usd": 70.415,
+      "source": "Jupiter's public price API."
+    },
+    "prices": {
+      "prices": {
+        "8o9YbJHdhhpJgyPoWDRZBqvJkKCiKZYuVkW6Qpccpump": {
+          "price_usd": 1.3863494094373232e-05,
+          "price_sol": 1.9684075e-07,
+          "change_24h_pct": 354.53,
+          "liquidity_usd": 2946
+        },
+        "ABrJEpdra4jrzaVkY4BSHHkjuuoBCVDA2A5aT6fppump": {
+          "price_usd": 7.835859043442221e-08,
+          "price_sol": 1.1125741e-09,
+          "change_24h_pct": -96.54,
+          "liquidity_usd": 92
+        }
+      },
+      "count": 2,
+      "priced": 2,
+      "sol_usd": 70.43,
+      "source": "Jupiter's public price API, one read for the whole list. null = Jupiter has no price for that mint."
+    }
+  }
+}

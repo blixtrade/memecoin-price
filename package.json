@@ -14,7 +14,7 @@
     "lib"
   ],
   "scripts": {
-    "test": "node --test test/run.test.js"
+    "test": "node --test"
   },
   "keywords": [
     "memecoin",
