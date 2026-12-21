@@ -4,14 +4,18 @@
   "description": "Live price of any Solana memecoin in USD and SOL with 24h change and liquidity, or up to 50 coins in one call. Simple CLI and Node library. Powered by memecoinapi.com.",
   "type": "module",
   "main": "index.js",
-  "exports": "./index.js",
+  "exports": {
+    "types": "./index.d.ts",
+    "import": "./index.js"
+  },
   "bin": {
     "memecoin-price": "cli.js"
   },
   "files": [
     "index.js",
     "cli.js",
-    "lib"
+    "lib",
+    "index.d.ts"
   ],
   "scripts": {
     "test": "node --test"
@@ -44,5 +48,6 @@
   "license": "MIT",
   "engines": {
     "node": ">=18"
-  }
+  },
+  "types": "./index.d.ts"
 }

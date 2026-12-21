@@ -1,3 +1,4 @@
+export { freePrice } from './lib/free.js';
 import { call, addr, API, KEY_URL, MemecoinApiError } from './lib/client.js';
 import { usd, pct, num, short, ago, yes, table } from './lib/format.js';
 export { API, KEY_URL, MemecoinApiError };
@@ -14,6 +15,7 @@ export function view(d) {
 }
 
 export async function run(args) {
+  if (args.free) { if (!args._.length) throw new Error(USAGE); const { freePrice } = await import('./lib/free.js'); const data = await freePrice(args._.length === 1 ? args._[0] : args._); return { data, text: view(data) }; }
   if (!args._.length) throw new Error(USAGE);
   const data = args._.length === 1 ? await price(args._[0]) : await prices(args._);
   return { data, text: view(data) };
