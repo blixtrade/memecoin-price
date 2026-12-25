@@ -64,3 +64,33 @@ test('--free fetches live price from DexScreener without an API key', async () =
     if (prevKey !== undefined) process.env.MEMECOINAPI_KEY = prevKey;
   }
 });
+
+test('csv() formats single-mint and multi-mint outputs and CLI --demo --csv works offline', async () => {
+  const { csv } = await import('../index.js');
+  const single = csv({
+    mint: 'MintA',
+    price_usd: 1.25,
+    price_sol: 0.01,
+    price_change_24h_pct: 5.5,
+    liquidity_usd: 10000,
+  });
+  assert.equal(single, 'mint,price_usd,price_sol,change_24h_pct,liquidity_usd\nMintA,1.25,0.01,5.5,10000');
+
+  const multi = csv({
+    prices: {
+      MintA: { price_usd: 1.25, price_sol: 0.01, change_24h_pct: 5.5, liquidity_usd: 10000 },
+      MintB: { price_usd: 2.5, price_sol: 0.02, change_24h_pct: -3.1, liquidity_usd: 25000 },
+    },
+  });
+  assert.equal(
+    multi,
+    'mint,price_usd,price_sol,change_24h_pct,liquidity_usd\nMintA,1.25,0.01,5.5,10000\nMintB,2.5,0.02,-3.1,25000',
+  );
+
+  const cli = fileURLToPath(new URL('../cli.js', import.meta.url));
+  const env = { ...process.env };
+  delete env.MEMECOINAPI_KEY;
+  const r = spawnSync(process.execPath, [cli, '--demo', '--csv'], { encoding: 'utf8', env });
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(r.stdout.startsWith('mint,price_usd,price_sol,change_24h_pct,liquidity_usd\n'));
+});
