@@ -6,8 +6,14 @@ export const USAGE = 'Usage: memecoin-price <mint> [more mints...] [--json]';
 
 /** One coin's price in USD and SOL. */
 export const price = (mint, o = {}) => call('/v1/memecoin/token/' + addr(mint, 'mint') + '/price', o);
-/** Up to 50 coins in one call. */
-export const prices = (mints, o = {}) => { mints.forEach((m) => addr(m, 'mint')); return call('/v1/memecoin/prices', { ...o, body: { mints } }); };
+/** One to 50 coins in one call. */
+export const prices = (mints, o = {}) => {
+  if (!Array.isArray(mints) || mints.length === 0 || mints.length > 50) {
+    throw new MemecoinApiError('Expected an array of 1 to 50 mints.', 400, 'bad_mints');
+  }
+  mints.forEach((m) => addr(m, 'mint'));
+  return call('/v1/memecoin/prices', { ...o, body: { mints } });
+};
 
 export function view(d) {
   if (d.prices) return table(Object.entries(d.prices).map(([mint, p]) => ({ mint, ...(p || {}) })), [['MINT', (r) => r.mint], ['USD', (r) => usd(r.price_usd)], ['SOL', (r) => r.price_sol == null ? '-' : Number(r.price_sol).toPrecision(4)], ['24H', (r) => pct(r.change_24h_pct)], ['LIQUIDITY', (r) => usd(r.liquidity_usd)]]);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { run, API } from '../index.js';
+import { run, API, prices, MemecoinApiError } from '../index.js';
 
 const fx = JSON.parse(readFileSync(new URL('./fixtures.json', import.meta.url), 'utf8'));
 const routes = {
@@ -73,5 +73,15 @@ test('an API error comes through with its message', async () => {
 test('a bad address fails before any request', async () => {
   calls = [];
   await assert.rejects(run({ ...cases[0].args, _: ['not-an-address', ...cases[0].args._.slice(1)] }), (e) => e.code === 'bad_address');
+  assert.equal(calls.length, 0);
+});
+
+test('prices rejects invalid batches before any request', () => {
+  calls = [];
+  const mint = cases[0].args._[0];
+  for (const batch of [mint, [], Array(51).fill(mint)]) {
+    assert.throws(() => prices(batch), (e) =>
+      e instanceof MemecoinApiError && e.status === 400 && e.code === 'bad_mints');
+  }
   assert.equal(calls.length, 0);
 });
