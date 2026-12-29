@@ -17,7 +17,7 @@ export const prices = (mints, o = {}) => {
 
 export function view(d) {
   if (d.prices) return table(Object.entries(d.prices).map(([mint, p]) => ({ mint, ...(p || {}) })), [['MINT', (r) => r.mint], ['USD', (r) => usd(r.price_usd)], ['SOL', (r) => r.price_sol == null ? '-' : Number(r.price_sol).toPrecision(4)], ['24H', (r) => pct(r.change_24h_pct)], ['LIQUIDITY', (r) => usd(r.liquidity_usd)]]);
-  return [d.mint, 'Price:     ' + usd(d.price_usd) + '  (' + (d.price_sol == null ? '-' : Number(d.price_sol).toPrecision(4) + ' SOL'))', '24h:       ' + pct(d.price_change_24h_pct), 'Liquidity: ' + usd(d.liquidity_usd)].join('\n');
+  return [d.mint, 'Price:     ' + usd(d.price_usd) + '  (' + (d.price_sol == null ? '-' : Number(d.price_sol).toPrecision(4) + ' SOL') + ')', '24h:       ' + pct(d.price_change_24h_pct), 'Liquidity: ' + usd(d.liquidity_usd)].join('\n');
 }
 
 function csvCell(v) {
