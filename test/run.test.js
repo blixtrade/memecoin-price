@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { run, API, prices, MemecoinApiError } from '../index.js';
+import { run, view, API, prices, MemecoinApiError } from '../index.js';
 
 const fx = JSON.parse(readFileSync(new URL('./fixtures.json', import.meta.url), 'utf8'));
 const routes = {
@@ -85,3 +85,6 @@ test('prices rejects invalid batches before any request', () => {
   }
   assert.equal(calls.length, 0);
 });
+
+
+test('view guards a missing price_sol', () => { for (const price_sol of [null, undefined]) { const out = view({ mint: 'M', price_usd: 0.01, price_sol }); assert.ok(!out.includes('NaN')); assert.ok(!out.includes('0.000 SOL')); } });
