@@ -42,8 +42,9 @@ export function csv(d) {
 }
 
 export async function run(args) {
-  if (args.free) { if (!args._.length) throw new Error(USAGE); const { freePrice } = await import('./lib/free.js'); const data = await freePrice(args._.length === 1 ? args._[0] : args._); return { data, text: view(data) }; }
-  if (!args._.length) throw new Error(USAGE);
-  const data = args._.length === 1 ? await price(args._[0]) : await prices(args._);
+  const mints = [...new Set(args._)];
+  if (args.free) { if (!mints.length) throw new Error(USAGE); const { freePrice } = await import('./lib/free.js'); const data = await freePrice(mints.length === 1 ? mints[0] : mints); return { data, text: view(data) }; }
+  if (!mints.length) throw new Error(USAGE);
+  const data = mints.length === 1 ? await price(mints[0]) : await prices(mints);
   return { data, text: view(data) };
 }
