@@ -88,3 +88,31 @@ test('prices rejects invalid batches before any request', () => {
 
 
 test('view guards a missing price_sol', () => { for (const price_sol of [null, undefined]) { const out = view({ mint: 'M', price_usd: 0.01, price_sol }); assert.ok(!out.includes('NaN')); assert.ok(!out.includes('0.000 SOL')); } });
+
+test('repeated mints are deduplicated before choosing the endpoint (#5)', async () => {
+  const mint = cases[0].args._[0];
+  calls = [];
+  await run({ _: [mint, mint] });
+  assert.equal(calls.length, 1);
+  assert.match(calls[0].url, /\/price$/);
+  assert.equal(calls[0].init.method, 'GET');
+});
+
+test('deduplication preserves order in batch and free modes (#5)', async () => {
+  const mint = cases[0].args._[0];
+  const other = '6Qsn6osXwShUYaqVqXGG7it27G29Ebc4HrcxisZRpump';
+  const seen = [];
+  const f = globalThis.fetch;
+  globalThis.fetch = async (url, init = {}) => {
+    seen.push({ url: String(url), init });
+    return new Response(JSON.stringify({ data: fx.prices, pairs: [] }), { status: 200, headers: { 'content-type': 'application/json' } });
+  };
+  try {
+    await run({ _: [other, mint, other] });
+    assert.deepEqual(JSON.parse(seen[0].init.body).mints, [other, mint]);
+    const free = await run({ free: true, _: [mint, mint] });
+    assert.equal(seen[1].url.split(mint).length - 1, 1);
+    assert.equal(free.data.mint, mint);
+    assert.equal(free.data.prices, undefined);
+  } finally { globalThis.fetch = f; }
+});
